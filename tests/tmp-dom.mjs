@@ -1,0 +1,18 @@
+import { chromium } from 'playwright';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { createServerApp } from '../server/index.js';
+const dataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'mc2web-dom-'));
+const app = createServerApp({ dataDir, quiet: true });
+const addr = await app.listen(0, '127.0.0.1');
+const browser = await chromium.launch({ headless: true, args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+const page = await browser.newPage();
+page.on('pageerror', (e) => console.log('PAGEERR', e.stack || String(e)));
+page.on('console', (m) => { if (m.type() === 'error') console.log('CONSOLE', m.text()); });
+await page.goto(`http://127.0.0.1:${addr.port}/`);
+await page.waitForTimeout(1200);
+console.log(await page.evaluate(() => ({ html: document.getElementById('ui-root')?.innerHTML.slice(0, 400), chat: !!document.getElementById('chat-input'), allIds: [...document.querySelectorAll('[id]')].map(e=>e.id) })));
+await browser.close();
+await app.close();
+fs.rmSync(dataDir, { recursive: true, force: true });

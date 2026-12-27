@@ -1,0 +1,28 @@
+{
+  "name": "mc2web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A clean-room, browser-native voxel sandbox inspired by Minecraft 1.0, with singleplayer and multiplayer servers.",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "vite build",
+    "prestart": "vite build",
+    "start": "node server/index.js",
+    "serve": "node server/index.js",
+    "preview": "vite preview",
+    "test": "node --test tests/*.test.js",
+    "test:e2e": "node tests/e2e.mjs"
+  },
+  "dependencies": {
+    "@fontsource/press-start-2p": "^6.0.0",
+    "@fontsource/silkscreen": "^6.0.0",
+    "@fontsource/vt323": "^6.0.0",
+    "three": "^0.188.0",
+    "ws": "^8.23.4"
+  },
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "vite": "^8.4.6"
+  }
+}
